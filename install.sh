@@ -42,10 +42,7 @@ check_git() {
   err "git not found. Install it first:"
   case "$(uname -s)" in
     Linux)
-      if   command -v apt-get >/dev/null 2>&1; then printf '  %ssudo apt install git -y%s\n' "${YELLOW}" "${RESET}" >&2
-      elif command -v dnf     >/dev/null 2>&1; then printf '  %ssudo dnf install git%s\n' "${YELLOW}" "${RESET}" >&2
-      elif command -v pacman  >/dev/null 2>&1; then printf '  %ssudo pacman -S git%s\n' "${YELLOW}" "${RESET}" >&2
-      elif command -v zypper  >/dev/null 2>&1; then printf '  %ssudo zypper install git%s\n' "${YELLOW}" "${RESET}" >&2
+      if command -v pacman  >/dev/null 2>&1; then printf '  %ssudo pacman -S git%s\n' "${YELLOW}" "${RESET}" >&2
       else printf '  %sInstall the git package for your distro%s\n' "${YELLOW}" "${RESET}" >&2
       fi
       ;;
@@ -83,7 +80,7 @@ main() {
 
   step "Cloning repository"
   cd "${TO_DIR_PATH}"
-  git clone https://github.com/anagh9090/Varp-PS5.git
+  git clone https://github.com/anagh9090/Varp-PS5.git Varp
   cd Varp
 
   info "Continuing..."
