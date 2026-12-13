@@ -59,7 +59,7 @@ NEED_KB=$(( SIZE_BYTES / 1024 + 5 * 1024 * 1024 ))   # payload + 5 GiB headroom
 if [ "$AVAIL_KB" -lt "$NEED_KB" ]; then
   printf 'error: not enough space in %s\n  need ~%d GiB, have %d GiB\n' \
     "$DEST" $(( NEED_KB / 1048576 )) $(( AVAIL_KB / 1048576 )) >&2
-  #exit 1 --- it should be remove before git push
+  exit 1 
 fi
 
 # ---------- source: prefer local .torrent, else magnet ----------
